@@ -1,73 +1,74 @@
-# React + TypeScript + Vite
+# TruClaim — Lost & Found (React + Vite + TypeScript + Tailwind)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight Lost & Found web app. Users can browse items, search, and file a claim for a specific item.  
+Built with **React**, **Vite**, **TypeScript**, **Tailwind CSS**, and **React Router**.
 
-Currently, two official plugins are available:
+> ⚠️ The app uses `HashRouter` so deep links work everywhere (no server 404s on refresh).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Items grid with images and titles
+- Live search (client-side)
+- Item detail page (image on the left, claim form on the right)
+- “File A Claim” button
+- Mobile-friendly layout
+- Safe routing via `HashRouter`
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Vite** (bundler & dev server)
+- **React 18** with **TypeScript**
+- **Tailwind CSS**
+- **React Router 6**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Getting Started
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1) Install dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+2) Start the dev server
+npm run dev
+
+
+The dev server URL will be printed in your terminal (usually http://localhost:5173/
+).
+
+3) Build for production
+npm run build
+
+
+The optimized build is written to the dist/ folder.
+
+4) Preview the production build (optional)
+npm run preview
+
+Project Structure
+.
+├─ public/
+│  └─ campus/
+│     ├─ airpods.jpg
+│     ├─ water-bottle.jpg
+│     └─ eyewear.jpg
+├─ src/
+│  ├─ components/
+│  │  └─ ItemCard.tsx
+│  ├─ pages/
+│  │  ├─ ItemsList.tsx
+│  │  └─ ItemDetail.tsx
+│  ├─ store/
+│  │  └─ items.ts              # source of truth for items data
+│  ├─ App.tsx
+│  ├─ main.tsx                 # HashRouter + routes
+│  └─ index.css                # Tailwind + custom styles
+├─ index.html
+├─ package.json
+├─ tailwind.config.js
+└─ vite.config.ts
